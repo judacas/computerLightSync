@@ -1,0 +1,34 @@
+menu "Computer Light Sync"
+
+config LIGHT_SYNC_LED_GPIO
+    int "SK6812 RGBW LED data GPIO"
+    default 18
+    range 0 39
+    help
+        GPIO connected to the SK6812 RGBW strip data input through the 74AHCT125
+        level shifter.
+
+config LIGHT_SYNC_LED_COUNT
+    int "SK6812 RGBW addressable pixel count"
+    default 300
+    range 1 600
+    help
+        Number of addressable RGBW pixels to render. The documented BTF-LIGHTING
+        16.4 ft strip is 5 m at 60 LEDs/m, so the full physical strip is 300
+        LED packages. If the 12 V strip groups multiple LEDs per controller IC,
+        set this to the lower addressable-pixel count in menuconfig.
+
+config LIGHT_SYNC_UART_BAUD
+    int "USB serial JSON baud rate"
+    default 115200
+    help
+        Baud rate used by the host streamer. Keep this at 115200 first for reliability.
+
+config LIGHT_SYNC_BAD_PRIORITY_DEMO
+    bool "Enable bad priority demo"
+    default n
+    help
+        Raises metrics priority above render/notification work so the report can compare
+        degraded jitter and latency against the normal fixed-priority configuration.
+
+endmenu

@@ -1,0 +1,48 @@
+# Local AI/operator tooling
+AGENTS.md
+.agents/
+.codex
+.codex/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ESP-IDF generated output
+esp32/build/
+esp32/sk6812_full_on/build/
+esp32/managed_components/
+esp32/sk6812_full_on/managed_components/
+esp32/sdkconfig
+esp32/sdkconfig.old
+esp32/sk6812_full_on/sdkconfig
+esp32/sk6812_full_on/sdkconfig.old
+
+# Build and compile artifacts
+build/
+dist/
+*.elf
+*.bin
+*.map
+*.o
+*.a
+compile_commands.json
+
+# Runtime output and editor noise
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
